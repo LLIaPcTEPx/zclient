@@ -262,8 +262,10 @@ public class ZClientScreen extends Screen {
 			y += 30;
 		}
 
-		// Bottom info block
+		// Bottom info block (only if it fits below the categories;
+		// on short windows it would overlap them, so skip it there)
 		int infoY = winY + winH() - FOOTER_H - 62;
+		if (infoY < y + 6) return;
 		String playerName = minecraft != null && minecraft.player != null ? minecraft.player.getName().getString() : "-";
 		long enabledCount = ZClient.modules.getModules().stream().filter(Module::isEnabled).count();
 		g.drawString(font, "Player", x + 6, infoY, RenderUtil.withAlpha(COL_FAINT, fadeAlpha));
@@ -394,10 +396,10 @@ public class ZClientScreen extends Screen {
 				sy = drawSetting(g, module, setting, x + 12, sy, w - 24, mouseX, mouseY, fadeAlpha);
 			}
 			sy = drawBindRow(g, module, x + 12, sy, w - 24, fadeAlpha);
-			return sy + 8;
+			return y + h + 8;
 		}
 
-		return y + 8;
+		return y + h + 8;
 	}
 
 	private void toggleExpanded(Module module) {
