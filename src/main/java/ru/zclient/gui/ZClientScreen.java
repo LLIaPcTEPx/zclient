@@ -142,7 +142,11 @@ public class ZClientScreen extends Screen {
 
 	@Override
 	public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-		this.renderBackground(g, mouseX, mouseY, delta);
+		// Do NOT call renderBackground() here: in 1.21.11 it applies a
+		// full-screen blur, and the game has already blurred once this
+		// frame before rendering the screen ("Can only blur once per
+		// frame" crash). Draw a simple translucent dim instead.
+		g.fill(0, 0, width, height, 0xA6080810);
 		regions.clear();
 
 		int w = winW();
