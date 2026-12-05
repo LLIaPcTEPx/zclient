@@ -51,11 +51,11 @@ public class ESP extends Module {
 		for (Entity entity : mc.level.entitiesForRendering()) {
 			if (matches(entity)) {
 				now.add(entity);
-				if (!entity.isGlowing()) entity.setGlowing(true);
+				entity.setGlowingTag(true); // Mojang name; sets shared flag 6 -> outline renders
 			}
 		}
 		for (Entity entity : glowing) {
-			if (!now.contains(entity)) entity.setGlowing(false);
+			if (!now.contains(entity)) entity.setGlowingTag(false);
 		}
 		glowing.clear();
 		glowing.addAll(now);
@@ -63,7 +63,7 @@ public class ESP extends Module {
 
 	private void clearGlow() {
 		for (Entity entity : glowing) {
-			entity.setGlowing(false);
+			entity.setGlowingTag(false);
 		}
 		glowing.clear();
 	}
@@ -86,7 +86,7 @@ public class ESP extends Module {
 			for (Entity entity : mc.level.entitiesForRendering()) {
 				if (!(entity instanceof LivingEntity)) continue;
 				if (!matches(entity)) continue;
-				AABB box = entity.getBoundingBox().expand(0.05, 0.05, 0.05);
+				AABB box = entity.getBoundingBox().inflate(0.05, 0.05, 0.05);
 				ColorSetting color = entity instanceof Player ? playerColor : mobColor;
 				RenderUtil.drawFilledBox(matrix, consumer, box, color.getColor(opacity.getInt()));
 			}

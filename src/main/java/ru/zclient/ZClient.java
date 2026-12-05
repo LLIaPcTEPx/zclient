@@ -78,7 +78,7 @@ public class ZClient implements ClientModInitializer {
 
 		// Main tick: GUI key, module binds, module logic.
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			if (openGuiKey.wasPressed() && client.screen == null) {
+			if (openGuiKey.consumeClick() && client.screen == null) { // Mojang name for Yarn wasPressed
 				client.setScreen(new ZClientScreen());
 			}
 			tickModuleBinds(client);

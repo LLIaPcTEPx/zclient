@@ -30,7 +30,7 @@ public class ItemESP extends Module {
 			for (Entity entity : mc.level.entitiesForRendering()) {
 				if (!(entity instanceof ItemEntity item)) continue;
 				if (entity.distanceTo(mc.player) > range.get()) continue;
-				AABB box = item.getBoundingBox().expand(0.08, 0.08, 0.08);
+				AABB box = item.getBoundingBox().inflate(0.08, 0.08, 0.08);
 				RenderUtil.drawFilledBox(matrix, consumer, box, color.getColor(140));
 			}
 		} catch (Exception e) {
