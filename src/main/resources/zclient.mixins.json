@@ -1,0 +1,11 @@
+{
+	"required": false,
+	"package": "ru.zclient.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"NoHurtCamMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

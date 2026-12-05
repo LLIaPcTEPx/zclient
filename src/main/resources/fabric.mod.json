@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "zclient",
+	"version": "${version}",
+	"name": "ZClient",
+	"description": "ZClient — modern cheat/visual client for Minecraft 1.21.11. ClickGUI on Right Shift: KillAura, ESP, Tracers, StorageESP, Fly, Speed, AutoTotem and much more.",
+	"authors": [
+		"ZClient"
+	],
+	"contact": {
+		"sources": "https://github.com/LLIaPcTEPx/zclient"
+	},
+	"license": "MIT",
+	"icon": "assets/zclient/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"ru.zclient.ZClient"
+		]
+	},
+	"mixins": [
+		"zclient.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.18.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

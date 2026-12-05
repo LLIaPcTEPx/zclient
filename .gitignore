@@ -1,0 +1,24 @@
+# Gradle / Loom
+.gradle/
+build/
+out/
+classes/
+*.class
+
+# Minecraft dev artifacts
+run/
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+bin/
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
